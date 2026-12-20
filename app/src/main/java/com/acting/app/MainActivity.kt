@@ -1,5 +1,6 @@
-package com.example.simgame
+package com.acting.app
 
+import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
@@ -8,10 +9,9 @@ import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import kotlin.random.Random
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : Activity() {
 
     private enum class Lang { AR, EN }
 
@@ -165,7 +165,6 @@ class MainActivity : AppCompatActivity() {
         morale = (morale + dMorale).coerceIn(0, 100)
         addLog(logKey, currentTurn)
 
-        // دورة المحاكاة (Tick): صيانة + حدث عشوائي
         budget -= 90
         applyRandomEvent(currentTurn)
 
@@ -226,7 +225,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun addLog(key: String, turnNum: Int, arg: String = "") {
         logs.add(0, LogEntry(key, turnNum, arg))
-        if (logs.size > 30) logs.removeLast()
+        if (logs.size > 30) logs.removeAt(logs.lastIndex)
     }
 
     private fun tr(key: String, t: Int = turn): String {
